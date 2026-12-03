@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#146c5b">
+<meta name="description" content="Registro antropométrico pediátrico para equipos de salud.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ANTRO PEDIÁTRICO · EBS</title>
+<style>
+:root{--green:#146c5b;--green2:#e9f5f1;--ink:#18312d;--muted:#647873;--line:#dce8e4;--bg:#f4f8f6;--white:#fff;--orange:#fff3df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#105b4d,#1b806b);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header .tag{font-size:11px;letter-spacing:1.4px;opacity:.8;font-weight:700}h1{font-size:25px;line-height:1.1;margin:8px 0}header p{margin:6px 0 0;opacity:.88;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.tabs{display:flex;gap:8px;margin:0 0 14px;overflow:auto}.tab{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:10px 15px;font-weight:700;white-space:nowrap}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #18312d08}.card h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select,textarea{width:100%;border:1px solid #cadbd5;border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #9acdbd;border-color:var(--green)}.hint{font-size:11px;color:var(--muted);line-height:1.4}.btn{border:0;background:var(--green);color:white;padding:13px 16px;border-radius:12px;font-weight:800;font-size:15px;width:100%;margin-top:12px}.btn.secondary{background:var(--green2);color:var(--green);border:1px solid #cce5dc}.result{background:var(--green2);border:1px solid #cce5dc;border-radius:14px;padding:14px;margin-top:14px}.result strong{font-size:24px;color:var(--green)}.notice{background:var(--orange);border:1px solid #f0d8ae;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#76511c}.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.record b{display:block}.record small{color:var(--muted)}.hidden{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{background:#eef4f1;border-radius:99px;padding:5px 9px;font-size:11px;color:var(--green);font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 22px}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}header{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="tag">HERRAMIENTA DE CAMPO · EQUIPOS BÁSICOS DE SALUD</div><h1>ANTRO PEDIÁTRICO</h1><p>Registro y seguimiento de crecimiento infantil · Versión inicial</p></header>
+<main>
+<nav class="tabs"><button class="tab active" data-tab="valoracion">Nueva valoración</button><button class="tab" data-tab="historial">Historial local</button><button class="tab" data-tab="info">Acerca de</button></nav>
+<section id="valoracion">
+<form id="form">
+<div class="card"><h2>1. Identificación</h2><div class="grid">
+<div class="field full"><label for="nombre">Nombre del niño/a</label><input id="nombre" autocomplete="off" required placeholder="Nombre completo"></div>
+<div class="field"><label for="documento">Documento / código</label><input id="documento" placeholder="Opcional"></div>
+<div class="field"><label for="sexo">Sexo</label><select id="sexo" required><option value="">Seleccionar</option><option value="M">Masculino</option><option value="F">Femenino</option></select></div>
+<div class="field"><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" type="date" required></div>
+<div class="field"><label for="fecha">Fecha de valoración</label><input id="fecha" type="date" required></div>
+<div class="field full"><label for="barrio">Barrio / sector / vivienda</label><input id="barrio" placeholder="Ej. Las Margaritas I · Vivienda"></div>
+</div></div>
+<div class="card"><h2>2. Medidas antropométricas</h2><div class="grid">
+<div class="field"><label for="peso">Peso (kg)</label><input id="peso" type="number" min="0.3" max="250" step="0.001" required placeholder="Ej. 12.5"></div>
+<div class="field"><label for="talla">Longitud / talla (cm)</label><input id="talla" type="number" min="30" max="230" step="0.1" required placeholder="Ej. 86.5"></div>
+<div class="field"><label for="posicion">Posición de medición</label><select id="posicion"><option value="recostado">Acostado (longitud)</option><option value="de pie">De pie (talla)</option></select></div>
+<div class="field"><label for="edema">Edema bilateral</label><select id="edema"><option value="no">No</option><option value="si">Sí</option><option value="no evaluado">No evaluado</option></select></div>
+<div class="field"><label for="muac">Perímetro braquial (cm)</label><input id="muac" type="number" min="5" max="40" step="0.1" placeholder="Opcional"></div>
+<div class="field"><label for="pc">Perímetro cefálico (cm)</label><input id="pc" type="number" min="20" max="70" step="0.1" placeholder="Opcional"></div>
+</div><p class="hint">Registra las medidas con técnica estandarizada. En menores de 2 años suele medirse longitud acostado; en mayores, talla de pie. Si se usa una posición distinta a la esperada por la edad, debe aplicarse la corrección prevista por el protocolo OMS.</p></div>
+<div class="card"><h2>3. Resultado preliminar</h2><div id="preview" class="hint">Completa fecha de nacimiento, peso y talla para calcular la edad exacta y el IMC.</div><button class="btn" type="submit">Guardar valoración en este dispositivo</button><button class="btn secondary" type="button" id="clear">Limpiar formulario</button></div>
+</form>
+<div class="notice"><b>Importante:</b> esta versión inicial guarda registros localmente y calcula edad e IMC. Todavía NO calcula puntajes Z ni emite clasificación nutricional OMS. No debe usarse para decisiones clínicas ni sustituir WHO Anthro/AnthroPlus hasta integrar y validar las tablas y algoritmos oficiales.</div>
+</section>
+<section id="historial" class="hidden"><div class="card"><div class="row"><h2>Valoraciones guardadas</h2><span class="pill" id="count">0 registros</span></div><div id="records"><p class="hint">Aún no hay valoraciones guardadas en este dispositivo.</p></div><button class="btn secondary" id="csv">Exportar historial a CSV</button><button class="btn secondary" id="erase">Borrar todos los registros</button></div><div class="notice">Los datos permanecen en el almacenamiento del navegador de este dispositivo. No se sincronizan ni se respaldan automáticamente. Evita registrar datos identificables en dispositivos compartidos.</div></section>
+<section id="info" class="hidden"><div class="card"><h2>Alcance de esta versión</h2><p>Esta es una base instalable tipo PWA, diseñada para adaptarse a teléfonos Android y iPhone. Puede abrirse en navegador y, al publicarse mediante HTTPS, agregarse a la pantalla de inicio.</p><p><b>Referencias oficiales:</b></p><ul><li><a href="https://www.who.int/tools/child-growth-standards/software" target="_blank" rel="noopener">WHO Anthro · estándares de 0 a 5 años</a></li><li><a href="https://www.who.int/tools/growth-reference-data-for-5to19-years/application-tools" target="_blank" rel="noopener">WHO AnthroPlus · referencia de 5 a 19 años</a></li></ul><p>El módulo de puntajes Z requiere integrar las implementaciones oficiales WHO <i>anthro</i> y <i>anthroplus</i>, probar casos de referencia y documentar las reglas de clasificación vigentes en Colombia.</p></div></section>
+<footer>ANTRO PEDIÁTRICO · EBS · Prototipo inicial · No validado para uso clínico</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date(); $('fecha').value=today.toISOString().slice(0,10);
+const dateDiff=(a,b)=>{let x=new Date(a+'T12:00:00'),y=new Date(b+'T12:00:00');let m=(y.getFullYear()-x.getFullYear())*12+(y.getMonth()-x.getMonth());if(y.getDate()<x.getDate())m--;return m};
+function ageText(m){return `${Math.floor(m/12)} años y ${m%12} meses (${m} meses cumplidos)`;}
+function preview(){let dob=$('nacimiento').value,w=Number($('peso').value),h=Number($('talla').value);if(!dob||!w||!h){$('preview').textContent='Completa fecha de nacimiento, peso y talla para calcular la edad exacta y el IMC.';return}let m=dateDiff(dob,$('fecha').value),bmi=w/((h/100)**2);if(m<0){$('preview').textContent='La fecha de nacimiento no puede ser posterior a la valoración.';return}let band=m<60?'WHO Anthro (menor de 5 años)':m<=228?'WHO AnthroPlus (5–19 años)':'Fuera del rango de referencia';$('preview').innerHTML=`<div class="result"><div class="hint">Edad al momento de la valoración</div><b>${ageText(m)}</b><p>${band}</p><div class="hint">IMC calculado (kg/m²)</div><strong>${bmi.toFixed(2)}</strong></div>`}
+['nacimiento','fecha','peso','talla'].forEach(id=>$(id).addEventListener('input',preview));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));['valoracion','historial','info'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));if(btn.dataset.tab==='historial')render()}));
+const key='antroEbsRecordsV1';const get=()=>JSON.parse(localStorage.getItem(key)||'[]');
+$('form').addEventListener('submit',e=>{e.preventDefault();let m=dateDiff($('nacimiento').value,$('fecha').value);if(m<0){alert('Verifica las fechas.');return}let r={id:Date.now(),nombre:$('nombre').value,documento:$('documento').value,sexo:$('sexo').value,nacimiento:$('nacimiento').value,fecha:$('fecha').value,barrio:$('barrio').value,edad_meses:m,peso_kg:Number($('peso').value),talla_cm:Number($('talla').value),imc:Number(($('peso').value/Math.pow($('talla').value/100,2)).toFixed(2)),posicion:$('posicion').value,edema:$('edema').value,muac:$('muac').value,pc:$('pc').value};let a=get();a.unshift(r);localStorage.setItem(key,JSON.stringify(a));alert('Valoración guardada en este dispositivo.');$('form').reset();$('fecha').value=today.toISOString().slice(0,10);preview()});
+$('clear').onclick=()=>{$('form').reset();$('fecha').value=today.toISOString().slice(0,10);preview()};
+function render(){let a=get();$('count').textContent=`${a.length} registros`;$('records').innerHTML=a.length?a.map(r=>`<div class="record"><div class="row"><b>${esc(r.nombre)}</b><span class="pill">${r.edad_meses} meses</span></div><small>${r.fecha} · ${esc(r.barrio||'Sin sector')} · ${r.peso_kg} kg · ${r.talla_cm} cm · IMC ${r.imc}</small></div>`).join(''):'<p class="hint">Aún no hay valoraciones guardadas en este dispositivo.</p>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('csv').onclick=()=>{let a=get();if(!a.length){alert('No hay registros para exportar.');return}let cols=Object.keys(a[0]),csv=[cols.join(','),...a.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='historial_antropometrico_ebs.csv';link.click();URL.revokeObjectURL(url)};
+$('erase').onclick=()=>{if(confirm('¿Borrar permanentemente todos los registros guardados en este navegador?')){localStorage.removeItem(key);render()}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+preview();
+</script>
+</body></html>

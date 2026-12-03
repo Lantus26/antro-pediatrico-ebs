@@ -1,0 +1,11 @@
+{
+  "name": "ANTRO PEDIÁTRICO · EBS",
+  "short_name": "ANTRO EBS",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f6",
+  "theme_color": "#146c5b",
+  "description": "Registro antropométrico pediátrico para equipos de salud."
+}
